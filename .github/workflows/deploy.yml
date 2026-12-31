@@ -1,0 +1,20 @@
+name: Deploy
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.go.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: unzip -q "$(ls *.zip | head -n 1)" -d out
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out/my-life-my-day
+      - id: go
+        uses: actions/deploy-pages@v5
